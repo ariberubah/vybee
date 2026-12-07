@@ -1,0 +1,682 @@
+[
+  {
+    "title": "Nora Bayes",
+    "slug": "nora-bayes",
+    "date": "May 6, 2025",
+    "venue": "Hagen",
+    "price": 779.58,
+    "image": "/assets/48cdd8c7f0b6e62c168009c5aedf872fe9ae3ba0",
+    "category": "Concerts",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Tony Bennett",
+    "slug": "tony-bennett",
+    "date": "Aug 2, 2025",
+    "venue": "Salem (OR)",
+    "price": 589.99,
+    "image": "/assets/702844b5b1ca71e6a1ee5bd20dbecfada10d29c9",
+    "category": "Concerts",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Joan Baez",
+    "slug": "joan-baez",
+    "date": "Dec 29, 2025",
+    "venue": "Naltchik",
+    "price": 406.27,
+    "image": "/assets/70347ad4600eb6ae5bc6f1c388c8456a44a85972",
+    "category": "Concerts",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Devendra Banhart",
+    "slug": "devendra-banhart",
+    "date": "Feb 9, 2025",
+    "venue": "Sterlitamak",
+    "price": 275.43,
+    "image": "/assets/6450ac80291b9a2d23d6a33fa1de8003c21987a5",
+    "category": "Concerts",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Football",
+    "slug": "football",
+    "date": "Jul 14, 2025",
+    "venue": "Los Angles",
+    "price": 106.58,
+    "image": "/assets/4e5dd3574c8f60e7cb96deb719a02a40371b5d44",
+    "category": "Sports",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Hockey",
+    "slug": "hockey",
+    "date": "May 12, 2025",
+    "venue": "Morón",
+    "price": 219.78,
+    "image": "/assets/cb890a4361da16af9b28eaeec2d33f218827c6a1",
+    "category": "Sports",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Karting",
+    "slug": "karting",
+    "date": "Dec 19, 2025",
+    "venue": "Hampton",
+    "price": 948.55,
+    "image": "/assets/9a8eeee54e96e489b8a3008be599eccbfa7f453a",
+    "category": "Sports",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Basketball",
+    "slug": "basketball",
+    "date": "May 9, 2025",
+    "venue": "Ryazan",
+    "price": 782.01,
+    "image": "/assets/82453171f69c89cf80ad54a38d4e45a8916d7461",
+    "category": "Sports",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Slave’s Snow",
+    "slug": "slave-s-snow",
+    "date": "Mar 6, 2025",
+    "venue": "Chelyabinsk",
+    "price": 473.85,
+    "image": "/assets/adb87288232ffa4d40b4d3f991884211ffb17e57",
+    "category": "Shows",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Flying Trapeze",
+    "slug": "flying-trapeze",
+    "date": "Oct 31, 2025",
+    "venue": "Córdoba",
+    "price": 767.5,
+    "image": "/assets/9bad1989efd34a519673e9200849dce4634b0338",
+    "category": "Shows",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Amaluna",
+    "slug": "amaluna",
+    "date": "Aug 24, 2025",
+    "venue": "Bahía Blanca",
+    "price": 576.28,
+    "image": "/assets/7e573f85e1ed179fafef446ba07b28c38759a120",
+    "category": "Shows",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Fire of Anatolia",
+    "slug": "fire-of-anatolia",
+    "date": "Nov 7, 2025",
+    "venue": "La Plata",
+    "price": 328.85,
+    "image": "/assets/302c8d9abd9c826cd8efa72168b927b4608e778a",
+    "category": "Shows",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "La Tomatina",
+    "slug": "la-tomatina",
+    "date": "Mar 13, 2025",
+    "venue": "Herne",
+    "price": 800.65,
+    "image": "/assets/c856103173b0adc948d3dcbd7a66c9fc8e92dd39",
+    "category": "Festivals",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Aquacolor",
+    "slug": "aquacolor",
+    "date": "Aug 7, 2025",
+    "venue": "Tampa (FL)",
+    "price": 928.41,
+    "image": "/assets/5393b7f16fe9b97cd2ebeb2118278d39340c8fcd",
+    "category": "Festivals",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Holiwave",
+    "slug": "holiwave",
+    "date": "May 20, 2025",
+    "venue": "Omsk",
+    "price": 943.65,
+    "image": "/assets/f5a28c9fda37f271ff1d3fca4a5faf6c0ad884c7",
+    "category": "Festivals",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Cultura Viva",
+    "slug": "cultura-viva",
+    "date": "Oct 25, 2025",
+    "venue": "Gelsenkirchen",
+    "price": 630.44,
+    "image": "/assets/f1865f1913c789a00209d1193220175defbf9c25",
+    "category": "Festivals",
+    "home": true,
+    "sessions": []
+  },
+  {
+    "title": "Ariana Grande",
+    "slug": "ariana-grande",
+    "date": "Apr 28, 2016",
+    "venue": "Omsk",
+    "price": 778.35,
+    "image": "/assets/a187f6201ab022fc0c594f132cfa6ee7cd806d36",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Ed Sheeran",
+    "slug": "ed-sheeran",
+    "date": "Feb 29, 2012",
+    "venue": "Mannheim",
+    "price": 782.01,
+    "image": "/assets/beb5da486d4783d4ac4640ba64b1b60855b80635",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Adele",
+    "slug": "adele",
+    "date": "Mar 06 - 2025",
+    "venue": "Fontainebleau Las Vegas - Complex, Las Vegas, Nevada, USA",
+    "price": 450.51,
+    "image": "/assets/170671f1d56e0b6dd3f87178c69d9d96a31d7a28",
+    "category": "Concerts",
+    "home": false,
+    "sessions": [
+      {
+        "venue": "Fontainebleau Las Vegas - Complex, Las Vegas, Nevada, USA",
+        "date": "Mar 06 - 2025",
+        "time": "20:00"
+      },
+      {
+        "venue": "Fontainebleau Las Vegas - Complex, Las Vegas, Nevada, USA",
+        "date": "Mar 06 - 2025",
+        "time": "22:30"
+      },
+      {
+        "venue": "Fontainebleau Las Vegas - Complex, Las Vegas, Nevada, USA",
+        "date": "Mar 07 - 2025",
+        "time": "19:00"
+      },
+      {
+        "venue": "36 East 8th Street, New York, NY 10003, United States",
+        "date": "17 Oct, 2025",
+        "time": "22:45"
+      },
+      {
+        "venue": "Encore Theatre At Wynn Ls Vegas - Complex, Las Vegas, Nevada, USA",
+        "date": "24 May, 2025",
+        "time": "22:45"
+      },
+      {
+        "venue": "Downrown Las Vegas Events Center- Complex, Las Vegas, Nevada, USA",
+        "date": "22 Oct, 2025",
+        "time": "19:00"
+      },
+      {
+        "venue": "The Theatre at Resorts Worl Las Vegas- Complex, Las Vegas, Nevada, USA",
+        "date": "08 Sep, 2025",
+        "time": "16:00"
+      },
+      {
+        "venue": "Westgate Cabaret At Westgate Las Vegas Resort & Casino- Complex, Las Vegas, Nevada, USA",
+        "date": "10 Feb, 2025",
+        "time": "18:45"
+      },
+      {
+        "venue": "Thunderland showroom at Excalibur Hotel & Casino las Vegas, Nevada, USA",
+        "date": "21 Sep, 2025",
+        "time": "20:45"
+      }
+    ],
+    "heroImage": "/assets/0681eef5fb5839c7e5006c70c2ec774847709ebe",
+    "portrait": "/assets/170671f1d56e0b6dd3f87178c69d9d96a31d7a28"
+  },
+  {
+    "title": "Taylor Swift",
+    "slug": "taylor-swift",
+    "date": "Mar 08, 2025",
+    "venue": "Volzhsky",
+    "price": 473.85,
+    "image": "/assets/8b41c55dca623c901246d713ec8f9c1c9c223a79",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Shakira",
+    "slug": "shakira",
+    "date": "Mar 07, 2025",
+    "venue": "Aurora",
+    "price": 293.01,
+    "image": "/assets/acda48fb019790321f1f16bde167da04ea21569d",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Jennifer Lopez",
+    "slug": "jennifer-lopez",
+    "date": "Aug 24, 2013",
+    "venue": "Naltchik",
+    "price": 739.65,
+    "image": "/assets/6b430a48a77b9337c28132d75587f59ae143161f",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Shawn Mendes",
+    "slug": "shawn-mendes",
+    "date": "Dec 02, 2025",
+    "venue": "Morón",
+    "price": 475.22,
+    "image": "/assets/95993c3f7ce19e0e0f1423f4809baf86bd606b0f",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Justin Bieber",
+    "slug": "justin-bieber",
+    "date": "Feb 11, 2014",
+    "venue": "Ryazan",
+    "price": 601.13,
+    "image": "/assets/5fbc3c2dc45494cca6c45eaa8d8a4da7a6434d28",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Harry Styles",
+    "slug": "harry-styles",
+    "date": "Feb 28, 2025",
+    "venue": "Dallas",
+    "price": 767.5,
+    "image": "/assets/b167da2e56e6cb0f9fe42583d9d23f82e34d30d1",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Florence",
+    "slug": "florence",
+    "date": "Oct 31, 2025",
+    "venue": "Wuppertal",
+    "price": 928.41,
+    "image": "/assets/50f4942e8ef819b21b485dde08cb717e15af3116",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Olivia",
+    "slug": "olivia",
+    "date": "May 29, 2025",
+    "venue": "Aurora",
+    "price": 219.78,
+    "image": "/assets/3b889d30b80f735274860ff605f3dd752805aaf9",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Halsey",
+    "slug": "halsey",
+    "date": "May 09, 2025",
+    "venue": "Cincinnati",
+    "price": 854.08,
+    "image": "/assets/6a964dc4f01deca5a7117827b5a0ce93cfe31685",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "The Weeknd",
+    "slug": "the-weeknd",
+    "date": "Dec 19, 2025",
+    "venue": "Lübeck",
+    "price": 779.58,
+    "image": "/assets/b9d5e0cc271f6b5897b2ce46b2f7c8c7aff95200",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Norah Jones",
+    "slug": "norah-jones",
+    "date": "May 31, 2025",
+    "venue": "Hampton (VA)",
+    "price": 943.65,
+    "image": "/assets/10ee332f4fe64c5433d74c80b48727779bc4c1a8",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Lana Del Rey",
+    "slug": "lana-del-rey",
+    "date": "Nov 7, 2025",
+    "venue": "Volzhsky",
+    "price": 328.85,
+    "image": "/assets/dfd277a72a8736640f90e5d5f49ca0861bb34f61",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Billie Eilish",
+    "slug": "billie-eilish",
+    "date": "Mar 23, 2025",
+    "venue": "Cologne",
+    "price": 169.43,
+    "image": "/assets/f2f70bcfeb91664c4d776a5a73bfb3855f65cb02",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Elton John",
+    "slug": "elton-john",
+    "date": "Jul 14, 2025",
+    "venue": "Krasnodar",
+    "price": 202.87,
+    "image": "/assets/b947e6f410ebbadd6a88416322636a5ed1f038d5",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Beyoncé",
+    "slug": "beyonc",
+    "date": "Dec 2, 2025",
+    "venue": "Gelsenkirchen",
+    "price": 576.28,
+    "image": "/assets/7d1743228382868c957ed99a5ad5051f78244cbc",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Post Malone",
+    "slug": "post-malone",
+    "date": "Apr 28, 2025",
+    "venue": "Dallas",
+    "price": 275.43,
+    "image": "/assets/f65302faf32782e6191d8fbd49136554e95b88e7",
+    "category": "Concerts",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Squatch",
+    "slug": "squatch",
+    "date": "Apr 28, 2025",
+    "venue": "Omsk",
+    "price": 778.35,
+    "image": "/assets/5da2106166337050deeb8637fe14783689eb4b64",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Wrestling",
+    "slug": "wrestling",
+    "date": "Feb 29, 2025",
+    "venue": "Mannheim",
+    "price": 782.01,
+    "image": "/assets/b27d818d34bcbfe7cc7647751e469acaa882fdf0",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Baseball",
+    "slug": "baseball",
+    "date": "Mar 06, 2025",
+    "venue": "Las Vegas",
+    "price": 450.51,
+    "image": "/assets/115adf0a7ac353c81dedb264f986e363cad739f5",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Wrestling sports",
+    "slug": "wrestling-sports",
+    "date": "Mar 08, 2025",
+    "venue": "Volzhsky",
+    "price": 473.85,
+    "image": "/assets/729a0f74fff16f6504cd4389d281f42e9d9b3bc8",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Chelsea vs Liverpool",
+    "slug": "chelsea-vs-liverpool",
+    "date": "Mar 07, 2025",
+    "venue": "Sterlitamak",
+    "price": 293.01,
+    "image": "/assets/fb610421c7133e5d4fd82a805afe82c9350fe3b9",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Boxing",
+    "slug": "boxing",
+    "date": "Aug 24, 2025",
+    "venue": "Naltchik",
+    "price": 739.65,
+    "image": "/assets/9592cb177279598f960b33d1fa249fec1ced567d",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Kickboxing",
+    "slug": "kickboxing",
+    "date": "Feb 11, 2025",
+    "venue": "Ryazan",
+    "price": 601.13,
+    "image": "/assets/4f8f6d1e4c3c206e95b1ee4a8c8f73a1353d044a",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Weightlifting",
+    "slug": "weightlifting",
+    "date": "Feb 28, 2025",
+    "venue": "Dallas",
+    "price": 767.5,
+    "image": "/assets/8854edccb676cf18833e333322228ccc7d3a89ab",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Table tennis",
+    "slug": "table-tennis",
+    "date": "Oct 31, 2025",
+    "venue": "Wuppertal",
+    "price": 928.41,
+    "image": "/assets/b31d885c95407ca69e42b87c204f434fd705b352",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Taekwondo",
+    "slug": "taekwondo",
+    "date": "May 29, 2025",
+    "venue": "Aurora",
+    "price": 219.78,
+    "image": "/assets/aefcf13f343ab1d80bacfa0a50cb3ea7f3ef91f9",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "ArcheryArnis",
+    "slug": "archeryarnis",
+    "date": "May 09, 2025",
+    "venue": "Cincinnati",
+    "price": 854.08,
+    "image": "/assets/a7d9e0b51e0ebc6daf657d40e75417af7ae7447b",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Powerlifting Total",
+    "slug": "powerlifting-total",
+    "date": "Dec 19, 2025",
+    "venue": "Lübeck",
+    "price": 779.58,
+    "image": "/assets/95df05e37bca3fd18f6a005ee553f2b158357bac",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Floorball",
+    "slug": "floorball",
+    "date": "May 31, 2025",
+    "venue": "Hampton (VA)",
+    "price": 943.65,
+    "image": "/assets/0c2431bdb63e87404b263f9de37f0eba2f4b4c07",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Surfing",
+    "slug": "surfing",
+    "date": "Nov 7, 2025",
+    "venue": "Volzhsky",
+    "price": 328.85,
+    "image": "/assets/759f53f363055d42d8bf789796a26bd561104f4c",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Figure skating",
+    "slug": "figure-skating",
+    "date": "Mar 23, 2025",
+    "venue": "Cologne",
+    "price": 169.43,
+    "image": "/assets/1130bce4a3bbf3165bbef5f36f4f761ed8da0458",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Martial arts",
+    "slug": "martial-arts",
+    "date": "Jul 14, 2025",
+    "venue": "Krasnodar",
+    "price": 202.87,
+    "image": "/assets/744e1031fbd9e4ec0300408c2491a5079b379735",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Sinclair Coefficient",
+    "slug": "sinclair-coefficient",
+    "date": "Dec 2, 2025",
+    "venue": "Gelsenkirchen",
+    "price": 576.28,
+    "image": "/assets/b5ccfd4e9f1f307b789dc4e2cc46850502dcd4d8",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Racing",
+    "slug": "racing",
+    "date": "Apr 28, 2025",
+    "venue": "Dallas",
+    "price": 275.43,
+    "image": "/assets/8854edccb676cf18833e333322228ccc7d3a89ab",
+    "category": "Sports",
+    "home": false,
+    "sessions": []
+  },
+  {
+    "title": "Chelsea vs Liverpool",
+    "slug": "chelsea-liverpool",
+    "date": "Mar 07- 2025",
+    "venue": "Stamford Bridge,London,United Kingdom",
+    "price": 400,
+    "image": "/assets/af4f46852962056013b2f16b6f14b093365b8f28",
+    "category": "Sports",
+    "home": false,
+    "sessions": [
+      {
+        "venue": "Stamford Bridge,London,United Kingdom",
+        "date": "Mar 07- 2025",
+        "time": "16:30"
+      },
+      {
+        "venue": "36 East 8th Street, New York, NY 10003, United States",
+        "date": "17 Oct, 2025",
+        "time": "22:45"
+      },
+      {
+        "venue": "Encore Theatre At Wynn Ls Vegas - Complex, Las Vegas, Nevada, USA",
+        "date": "24 May, 2025",
+        "time": "22:45"
+      },
+      {
+        "venue": "Downrown Las Vegas Events Center- Complex, Las Vegas, Nevada, USA",
+        "date": "22 Oct, 2025",
+        "time": "19:00"
+      },
+      {
+        "venue": "The Theatre at Resorts Worl Las Vegas- Complex, Las Vegas, Nevada, USA",
+        "date": "08 Sep, 2025",
+        "time": "16:00"
+      },
+      {
+        "venue": "Westgate Cabaret At Westgate Las Vegas Resort & Casino- Complex, Las Vegas, Nevada, USA",
+        "date": "10 Feb, 2025",
+        "time": "18:45"
+      },
+      {
+        "venue": "Thunderland showroom at Excalibur Hotel & Casino las Vegas, Nevada, USA",
+        "date": "21 Sep, 2025",
+        "time": "20:45"
+      }
+    ],
+    "heroImage": "/assets/f2e2e4760e37fe6c85baffdbc4bd235ab92be350",
+    "portrait": "/assets/f2e2e4760e37fe6c85baffdbc4bd235ab92be350"
+  }
+]

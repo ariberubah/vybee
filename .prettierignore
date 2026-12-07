@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.ua/
+dist/
+artifacts/
+test-results/
+public/
+src/data/
+pnpm-lock.yaml

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.next/
+*.tsbuildinfo
+.vite/
+
+# Generated test reports and screenshots
+test-results/
+playwright-report/
+artifacts/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local design archives and analysis
+*.fig
+*.zip
+.ua/
+/public/design/
+
+# Local agent tooling
+.agents/
+/anti-slop/
+/antislop/
+
+# Local tests, scripts, and working notes
+/tests/
+/scripts/
+/DESIGN.md
+/PROGRESS.md
+/IMPLEMENTATION_PROMPT.[mM][dD]
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db

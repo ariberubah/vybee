@@ -1,0 +1,73 @@
+{
+  "homeImage": "/assets/1e49868f8bfa7f010917a54a9de3a948224b8f5e",
+  "aboutImage": "/assets/b7f1db5edad6e7ba3e63b5a43a6acf6be48f6f2b",
+  "singers": [
+    {
+      "name": "Beyonce",
+      "detail": "30 September,Chicago",
+      "image": "/assets/bb7f4117cd87962dbe1caeb70db49afe24175ace"
+    },
+    {
+      "name": "Adele",
+      "detail": "5 May,New York",
+      "image": "/assets/902236f864f58ab26f8d2590d1452cc2a91ce28b"
+    },
+    {
+      "name": "Drake",
+      "detail": "20 June,Toronto",
+      "image": "/assets/f774286468b80c6f2379e5500d3a3270f6c09a10"
+    },
+    {
+      "name": "Taylor Swift",
+      "detail": "10 July,Nashville",
+      "image": "/assets/9e7e81cc0090743e5a9f012622f7665f3396b75f"
+    },
+    {
+      "name": "Ed Sheeran",
+      "detail": "25 August,Los Angeles",
+      "image": "/assets/45106cb6da4ffb4cdb5a114a3c85c18cffd01482"
+    },
+    {
+      "name": "Billie Eilish",
+      "detail": "30 September,Chicago",
+      "image": "/assets/3d74414a92bca51261ed5e909566ed062f8f465b"
+    },
+    {
+      "name": "The Weeknd",
+      "detail": "20 October,Las Vegas",
+      "image": "/assets/4aa43f38ba0be86a0649c643030827533172be34"
+    }
+  ],
+  "notifications": [
+    {
+      "title": "Welcome to Vybee!",
+      "body": "We’re glad to have you here! 🎉 \nExplore and book tickets for the best concerts, theaters, and events. To get started, \ncomplete your profile.",
+      "time": "Yesterday at 4:42 PM",
+      "read": false
+    },
+    {
+      "title": "Your purchase is confirmed ✅",
+      "body": "You can easily access your ticket anytime by heading over to the \"Tickets\" section \nof your account.Get ready for an unforgettable night filled with music, energy, and \namazing vibes! 💃🎶",
+      "time": "Yesterday at 4:42 PM",
+      "read": false
+    },
+    {
+      "title": "Get 30% off on Summer Music Festival tickets  🎉",
+      "body": "Don’t miss this special offer! Use discount code: MUSIC30 (Valid until midnight).",
+      "time": "Yesterday at 4:42 PM",
+      "read": false
+    },
+    {
+      "title": "Your payment was unsuccessful  ❌",
+      "body": "Your payment for Startup Summit 2025 was not completed. Please try again or contact support.",
+      "time": "Yesterday at 4:42 PM",
+      "read": true
+    },
+    {
+      "title": "Response from Support  📩",
+      "body": "Our support team has responded to your request regarding \"Canceling your Shakespeare \nTheater Ticket.\" Check the \"Support Messages\" section for details. To view the full details and \nnext steps, please head over to the “Support Messages” section in your account.",
+      "time": "Yesterday at 4:42 PM",
+      "read": true
+    }
+  ]
+}

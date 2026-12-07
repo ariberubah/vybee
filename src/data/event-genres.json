@@ -1,0 +1,39 @@
+{
+  "Concerts": {
+    "Tony Bennett": {
+      "genres": ["Pop", "Jazz & Blues"],
+      "basis": "The official biography describes his jazz recordings and Traditional Pop awards.",
+      "source": "https://www.tonybennett.com/bio.php"
+    }
+  },
+  "Sports": {
+    "Football": { "genres": ["Football"], "basis": "The source card explicitly names the sport." },
+    "Hockey": { "genres": ["Hockey"], "basis": "The source card explicitly names the sport." },
+    "Basketball": { "genres": ["Basketball"], "basis": "The source card explicitly names the sport." },
+    "Karting": {
+      "genres": ["Motor"],
+      "basis": "Karting is classified under the existing Motor chip.",
+      "source": "https://backend.fiakarting.com/sites/default/files/FIA_KARTING_PRESENTATION_DOSSIER_2020_vEN_2.pdf"
+    }
+  },
+  "Shows": {
+    "Flying Trapeze": { "genres": ["Circus"], "basis": "The source title explicitly identifies a circus act." },
+    "Amaluna": {
+      "genres": ["Circus"],
+      "basis": "The named production appears in Cirque du Soleil's official show catalogue.",
+      "source": "https://www.cirquedusoleil.com/about-us/our-shows"
+    },
+    "Fire of Anatolia": {
+      "genres": ["Dance"],
+      "basis": "The production is described as a dance project by its producer.",
+      "source": "https://fireofanatolia.com/fire-of-anatolia-about/"
+    }
+  },
+  "Festivals": {
+    "La Tomatina": {
+      "genres": ["Cultural"],
+      "basis": "The named traditional festivity is classified under the existing Cultural chip.",
+      "source": "https://www.spain.info/en/calendar/la-tomatina/"
+    }
+  }
+}

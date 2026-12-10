@@ -59,8 +59,9 @@ const genres: Record<string, Record<string, { genres: string[] }>> = genreData;
 export function EventCard({ event }: { event: CatalogEvent }) {
   const navigate = useNavigate();
   const { setBooking } = useBooking();
+  const reducedMotion = useReducedMotion();
   return (
-    <button
+    <m.button
       type="button"
       className="native-event-card event-card"
       aria-label={`View ${event.title}`}
@@ -80,16 +81,26 @@ export function EventCard({ event }: { event: CatalogEvent }) {
         }));
         navigate(`/events/${event.slug}`);
       }}
+      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      whileHover={reducedMotion ? undefined : { y: -4 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="native-event-image">
         {event.image && (
           <img
             className="source-graphic"
-            src={event.image}
+            src={
+              event.image.endsWith('.webp')
+                ? event.image.replace(/\.webp$/, '-480.webp')
+                : event.image
+            }
             alt=""
             width="288"
             height="290"
             loading="lazy"
+            decoding="async"
           />
         )}
       </div>
@@ -101,7 +112,7 @@ export function EventCard({ event }: { event: CatalogEvent }) {
           <span>from</span> {money(event.price)}
         </p>
       </div>
-    </button>
+    </m.button>
   );
 }
 function EventGrid({ items }: { items: CatalogEvent[] }) {
@@ -204,6 +215,7 @@ function EventSearch({ home = false }: { home?: boolean }) {
 }
 function GenreSection({ category }: { category: string }) {
   const [parameters, setParameters] = useSearchParams();
+  const reducedMotion = useReducedMotion();
   const parameter = genreParameters[category];
   const requested = parameters.get(parameter) || 'All';
   const active = genreChoices[category].includes(requested) ? requested : 'All';
@@ -214,7 +226,14 @@ function GenreSection({ category }: { category: string }) {
       (active === 'All' || genres[category]?.[event.title]?.genres.includes(active)),
   );
   return (
-    <section className="native-section page-gutter" aria-label={category}>
+    <m.section
+      className="native-section page-gutter"
+      aria-label={category}
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="native-section-heading">
         <h2>
           {category === 'Concerts'
@@ -252,7 +271,7 @@ function GenreSection({ category }: { category: string }) {
           No events with confirmed genre information for {active}. Choose All to see every event.
         </p>
       )}
-    </section>
+    </m.section>
   );
 }
 export function SingerMarquee() {
@@ -360,6 +379,7 @@ const faq = [
 ];
 export function FAQ() {
   const [opened, setOpened] = useState<number>();
+  const reducedMotion = useReducedMotion();
   return (
     <section className="native-faq page-gutter" aria-label="Frequently Asked Questions">
       <h2>Frequently Asked Questions</h2>
@@ -377,7 +397,16 @@ export function FAQ() {
               <span aria-hidden="true">{opened === index ? '−' : '+'}</span>
             </button>
           </h3>
-          {opened === index && <p id={`faq-answer-${index}`}>{answer}</p>}
+          {opened === index && (
+            <m.p
+              id={`faq-answer-${index}`}
+              initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            >
+              {answer}
+            </m.p>
+          )}
         </div>
       ))}
     </section>
@@ -436,18 +465,22 @@ export function HomePage() {
       ))}
       <SingerMarquee />
       <section className="native-feature-section page-gutter" aria-label="Booking features">
-        <article>
-          <h2>Your seats, your choice</h2>
-          <p>Explore sections and find seats together before checkout.</p>
-        </article>
-        <article>
-          <h2>Guest or member</h2>
-          <p>Book as a guest or preview the member discount and reward options.</p>
-        </article>
-        <article>
-          <h2>Keep your ticket</h2>
-          <p>Download your demo ticket with a QR code for each seat.</p>
-        </article>
+        {[
+          ['Your seats, your choice', 'Explore sections and find seats together before checkout.'],
+          ['Guest or member', 'Book as a guest or preview the member discount and reward options.'],
+          ['Keep your ticket', 'Download your demo ticket with a QR code for each seat.'],
+        ].map(([heading, body], index) => (
+          <m.article
+            key={heading}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.28, delay: reduced ? 0 : index * 0.06 }}
+          >
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </m.article>
+        ))}
       </section>
       <FAQ />
     </PageShell>

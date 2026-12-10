@@ -23,7 +23,7 @@
     "qrcode": "^1.5.4",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "react-router-dom": "7.13.1"
+    "react-router-dom": "7.18.5"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -39,7 +39,7 @@
     "pixelmatch": "7.1.0",
     "pngjs": "7.0.0",
     "prettier": "3.7.4",
-    "sharp": "0.34.5",
+    "sharp": "0.35.6",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vite": "7.3.8"

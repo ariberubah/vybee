@@ -1,41 +1,41 @@
 {
-  "homeImage": "/assets/1e49868f8bfa7f010917a54a9de3a948224b8f5e",
-  "aboutImage": "/assets/b7f1db5edad6e7ba3e63b5a43a6acf6be48f6f2b",
+  "homeImage": "/assets/1e49868f8bfa7f010917a54a9de3a948224b8f5e.webp",
+  "aboutImage": "/assets/b7f1db5edad6e7ba3e63b5a43a6acf6be48f6f2b.webp",
   "singers": [
     {
       "name": "Beyonce",
       "detail": "30 September,Chicago",
-      "image": "/assets/bb7f4117cd87962dbe1caeb70db49afe24175ace"
+      "image": "/assets/bb7f4117cd87962dbe1caeb70db49afe24175ace.webp"
     },
     {
       "name": "Adele",
       "detail": "5 May,New York",
-      "image": "/assets/902236f864f58ab26f8d2590d1452cc2a91ce28b"
+      "image": "/assets/902236f864f58ab26f8d2590d1452cc2a91ce28b.webp"
     },
     {
       "name": "Drake",
       "detail": "20 June,Toronto",
-      "image": "/assets/f774286468b80c6f2379e5500d3a3270f6c09a10"
+      "image": "/assets/f774286468b80c6f2379e5500d3a3270f6c09a10.webp"
     },
     {
       "name": "Taylor Swift",
       "detail": "10 July,Nashville",
-      "image": "/assets/9e7e81cc0090743e5a9f012622f7665f3396b75f"
+      "image": "/assets/9e7e81cc0090743e5a9f012622f7665f3396b75f.webp"
     },
     {
       "name": "Ed Sheeran",
       "detail": "25 August,Los Angeles",
-      "image": "/assets/45106cb6da4ffb4cdb5a114a3c85c18cffd01482"
+      "image": "/assets/45106cb6da4ffb4cdb5a114a3c85c18cffd01482.webp"
     },
     {
       "name": "Billie Eilish",
       "detail": "30 September,Chicago",
-      "image": "/assets/3d74414a92bca51261ed5e909566ed062f8f465b"
+      "image": "/assets/3d74414a92bca51261ed5e909566ed062f8f465b.webp"
     },
     {
       "name": "The Weeknd",
       "detail": "20 October,Las Vegas",
-      "image": "/assets/4aa43f38ba0be86a0649c643030827533172be34"
+      "image": "/assets/4aa43f38ba0be86a0649c643030827533172be34.webp"
     }
   ],
   "notifications": [

@@ -8,6 +8,7 @@ import { Dialog } from './Dialog';
 import { accountLinks, type PageNavigation } from '../lib/navigation';
 import { eventBySlug } from '../lib/catalog-event';
 import { useBooking } from '../state/BookingStore';
+import { m, useReducedMotion } from 'framer-motion';
 
 type Feedback = {
   notify: (message: string) => void;
@@ -57,6 +58,7 @@ export function PageShell({
   const { account, resetAccount } = useBooking();
   const [contact, setContact] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const reducedMotion = useReducedMotion();
   const accountPage = location.pathname.startsWith('/account/');
   const slug = location.pathname.match(/^\/(?:events|booking)\/([^/]+)/)?.[1];
   const page: PageNavigation = {
@@ -110,9 +112,12 @@ export function PageShell({
     </>
   );
   return (
-    <main
+    <m.main
       data-frame={frameId || title.toLowerCase().replaceAll(' ', '-')}
       className={`design-page native-page${accountPage ? ' native-account' : ''}${collapsed ? ' sidebar-collapsed' : ''}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.24 }}
     >
       {accountPage ? (
         <>
@@ -160,7 +165,7 @@ export function PageShell({
       ) : (
         content
       )}
-    </main>
+    </m.main>
   );
 }
 export function NotFound({ event = false }: { event?: boolean }) {

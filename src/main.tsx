@@ -5,8 +5,10 @@ import { App } from './App';
 import './styles.css';
 import './native.css';
 import { BookingProvider } from './state/BookingStore';
-import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import { BrandLogo } from './components/BrandLogo';
+
+const loadMotionFeatures = () => import('./lib/motion-features').then((module) => module.default);
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
   state = { error: false };
@@ -35,7 +37,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: boolean 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <LazyMotion features={domAnimation} strict>
+      <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig
           reducedMotion="user"
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}

@@ -78,9 +78,18 @@ export function PageShell({
     <>
       <SiteHeader frame={page} sourceId="site-header" loggedIn={account.loggedIn} />
       <MobileHeader frame={page} logOut={logOut} />
-      <div id="page-content" tabIndex={-1} className="native-page-content">
+      <m.div
+        key={location.pathname}
+        id="page-content"
+        data-motion="page"
+        tabIndex={-1}
+        className="native-page-content"
+        initial={reducedMotion ? false : { y: 24 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      >
         {children}
-      </div>
+      </m.div>
       {!accountPage && (
         <footer className="native-footer page-gutter">
           <Link to="/" aria-label="Vybee home" className="brand">
@@ -112,12 +121,10 @@ export function PageShell({
     </>
   );
   return (
-    <m.main
+    <main
+      key={location.pathname}
       data-frame={frameId || title.toLowerCase().replaceAll(' ', '-')}
       className={`design-page native-page${accountPage ? ' native-account' : ''}${collapsed ? ' sidebar-collapsed' : ''}`}
-      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.24 }}
     >
       {accountPage ? (
         <>
@@ -165,7 +172,7 @@ export function PageShell({
       ) : (
         content
       )}
-    </m.main>
+    </main>
   );
 }
 export function NotFound({ event = false }: { event?: boolean }) {

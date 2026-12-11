@@ -475,7 +475,7 @@
   padding-block: 64px 40px;
   overflow: hidden;
 }
-.native-event-hero > img {
+.native-event-hero > picture > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -842,6 +842,28 @@
 .native-auth .auth-form-content {
   gap: 20px;
 }
+.auth-dialog-signup {
+  padding: 16px;
+}
+.auth-dialog-signup .auth-form-content {
+  gap: 12px;
+  padding-bottom: 0;
+}
+.auth-dialog-signup .auth-instructions {
+  line-height: 24px;
+}
+.auth-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.auth-dialog-signup .native-social {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.auth-dialog-signup .native-social button {
+  padding-inline: 8px;
+}
 .native-phone {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
@@ -895,11 +917,11 @@
   min-height: 460px;
   align-items: center;
 }
-.native-about-hero > img,
+.native-about-hero > picture > img,
 .native-about-hero > div {
   grid-area: 1/1;
 }
-.native-about-hero > img {
+.native-about-hero > picture > img {
   width: 100%;
   height: 460px;
   object-fit: cover;
@@ -1059,4 +1081,9 @@
   .native-event-card:hover img {
     transform: none;
   }
+}
+
+.auth-backdrop {
+  min-height: 100svh;
+  padding-block: 32px;
 }

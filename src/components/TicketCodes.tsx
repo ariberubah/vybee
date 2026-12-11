@@ -1,10 +1,15 @@
+import { useMemo } from 'react';
 import { useBooking } from '../state/BookingStore';
 import { ticketCodes } from '../lib/ticket-qr';
 import { OrderBenefits } from './CheckoutMembership';
 
 export function TicketCodes() {
   const { booking } = useBooking();
-  const codes = ticketCodes(booking);
+  const { paid, refunded, orderId, eventSlug, section, row, seats } = booking;
+  const codes = useMemo(
+    () => ticketCodes({ paid, refunded, orderId, eventSlug, section, row, seats }),
+    [paid, refunded, orderId, eventSlug, section, row, seats],
+  );
   return (
     <section
       aria-label="Ticket QR codes"

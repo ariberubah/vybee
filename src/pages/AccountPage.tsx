@@ -7,7 +7,7 @@ import { CheckoutCardForm } from '../components/CheckoutPayment';
 import { OrderBenefits } from '../components/CheckoutMembership';
 import { useBooking, money, totalFor } from '../state/BookingStore';
 import content from '../data/site-content.json';
-import { OrderTicket } from './CheckoutPage';
+import { OrderTicket } from '../components/OrderTicket';
 
 function Profile() {
   const { account, setAccount } = useBooking();

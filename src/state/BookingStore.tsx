@@ -182,14 +182,13 @@ export function bookingCosts(booking: Booking) {
     total: Math.round((tickets + fees + taxes - discount) * 100) / 100,
   };
 }
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 2,
+});
 export function money(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 2,
-  })
-    .format(amount)
-    .replace('.00', '');
+  return currencyFormatter.format(amount).replace('.00', '');
 }
 export function slugFor(value: string) {
   return value

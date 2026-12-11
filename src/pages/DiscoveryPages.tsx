@@ -1,3 +1,5 @@
+import { EventActions } from '../components/EventActions';
+import { HeroImage } from '../components/HeroImage';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { m, useReducedMotion } from 'framer-motion';
@@ -5,7 +7,7 @@ import { events, eventBySlug, sessionsFor, type CatalogEvent } from '../lib/cata
 import genreData from '../data/event-genres.json';
 import content from '../data/site-content.json';
 import { money, useBooking } from '../state/BookingStore';
-import { NotFound, PageShell, useFeedback } from '../components/SiteLayout';
+import { NotFound, PageShell } from '../components/SiteLayout';
 
 const categories = ['Concerts', 'Shows', 'Sports', 'Festivals'];
 const genreChoices: Record<string, string[]> = {
@@ -56,7 +58,7 @@ const genreParameters: Record<string, string> = {
 };
 const genres: Record<string, Record<string, { genres: string[] }>> = genreData;
 
-export function EventCard({ event }: { event: CatalogEvent }) {
+export function EventCard({ event, index = 0 }: { event: CatalogEvent; index?: number }) {
   const navigate = useNavigate();
   const { setBooking } = useBooking();
   const reducedMotion = useReducedMotion();
@@ -65,6 +67,7 @@ export function EventCard({ event }: { event: CatalogEvent }) {
       type="button"
       className="native-event-card event-card"
       aria-label={`View ${event.title}`}
+      data-prefetch-path={`/events/${event.slug}`}
       onClick={() => {
         setBooking((previous) => ({
           ...previous,
@@ -81,11 +84,23 @@ export function EventCard({ event }: { event: CatalogEvent }) {
         }));
         navigate(`/events/${event.slug}`);
       }}
-      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      whileHover={reducedMotion ? undefined : { y: -4 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={
+        reducedMotion
+          ? undefined
+          : {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.44, delay: (index % 4) * 0.055, ease: [0.22, 1, 0.36, 1] },
+            }
+      }
+      whileHover={reducedMotion ? undefined : { y: -6 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.98 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.18,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       <div className="native-event-image">
         {event.image && (
@@ -118,8 +133,8 @@ export function EventCard({ event }: { event: CatalogEvent }) {
 function EventGrid({ items }: { items: CatalogEvent[] }) {
   return items.length ? (
     <div className="native-event-grid">
-      {items.map((event) => (
-        <EventCard key={event.slug} event={event} />
+      {items.map((event, index) => (
+        <EventCard key={event.slug} event={event} index={index} />
       ))}
     </div>
   ) : (
@@ -226,15 +241,14 @@ function GenreSection({ category }: { category: string }) {
       (active === 'All' || genres[category]?.[event.title]?.genres.includes(active)),
   );
   return (
-    <m.section
-      className="native-section page-gutter"
-      aria-label={category}
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="native-section-heading">
+    <section className="native-section page-gutter" aria-label={category}>
+      <m.div
+        className="native-section-heading"
+        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.4 }}
+      >
         <h2>
           {category === 'Concerts'
             ? 'Concert'
@@ -245,7 +259,7 @@ function GenreSection({ category }: { category: string }) {
                 : 'Festival'}
         </h2>
         <Link to={`/events?category=${category}`}>See all</Link>
-      </div>
+      </m.div>
       <div className="native-chips" aria-label={`${category} genres`}>
         {genreChoices[category].map((genre) => (
           <button
@@ -271,7 +285,7 @@ function GenreSection({ category }: { category: string }) {
           No events with confirmed genre information for {active}. Choose All to see every event.
         </p>
       )}
-    </m.section>
+    </section>
   );
 }
 export function SingerMarquee() {
@@ -338,7 +352,14 @@ export function SingerMarquee() {
                             : `/events?query=${encodeURIComponent(singer.name)}`
                         }
                       >
-                        <img src={singer.image} alt="" width="75" height="75" loading="lazy" />
+                        <img
+                          src={singer.image.replace(/\.webp$/, '-160.webp')}
+                          alt=""
+                          width="75"
+                          height="75"
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <span>
                           <strong>{singer.name}</strong>
                           <span>{singer.detail}</span>
@@ -434,7 +455,8 @@ export function HomePage() {
         {status}
       </p>
       <section className="native-home-hero">
-        <img
+        <HeroImage
+          home
           src={content.homeImage}
           alt=""
           width="1440"
@@ -444,8 +466,9 @@ export function HomePage() {
         />
         <m.div
           className="native-hero-content page-gutter"
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduced ? false : { y: 28 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          animate={{ y: 0 }}
         >
           <h1>
             What <span>Concert</span> would
@@ -571,65 +594,6 @@ export function EventListPage() {
   );
 }
 
-export function EventActions({ event }: { event: CatalogEvent }) {
-  const [saved, setSaved] = useState(false);
-  const { notify, showMessage } = useFeedback();
-  return (
-    <>
-      <button
-        type="button"
-        className="native-icon-button"
-        aria-label="Share event"
-        onClick={() => {
-          const url = `${window.location.origin}/events/${event.slug}`;
-          if (navigator.clipboard)
-            void navigator.clipboard
-              .writeText(url)
-              .then(() => notify('Event link copied.'))
-              .catch(() => showMessage('Share event', url));
-          else showMessage('Share event', url);
-        }}
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          aria-hidden="true"
-        >
-          <circle cx="5" cy="12" r="3" />
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <path d="m8 10 7-4M8 14l7 4" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        className="native-icon-button"
-        aria-label="Save event"
-        aria-pressed={saved}
-        onClick={() => {
-          setSaved((value) => !value);
-          notify(saved ? 'Event removed from saved events.' : 'Event saved.');
-        }}
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill={saved ? 'currentColor' : 'none'}
-          stroke="currentColor"
-          strokeWidth="1.6"
-          aria-hidden="true"
-        >
-          <path d="M6 3h12v18l-6-4-6 4V3Z" />
-        </svg>
-      </button>
-    </>
-  );
-}
 export function EventDetailPage() {
   const { slug = '' } = useParams();
   const canonical = eventBySlug(slug);
@@ -660,7 +624,7 @@ export function EventDetailPage() {
     >
       <section className="native-event-hero page-gutter">
         {(event.heroImage || event.image) && (
-          <img
+          <HeroImage
             src={event.heroImage || event.image || ''}
             width="1440"
             height="460"
@@ -698,6 +662,7 @@ export function EventDetailPage() {
                   <button
                     className="primary-action"
                     type="button"
+                    data-prefetch-path={`/booking/${event.slug}/sections`}
                     onClick={() => {
                       setBooking((previous) => ({
                         ...previous,
@@ -724,11 +689,14 @@ export function EventDetailPage() {
         </section>
         <aside className="native-event-portrait" aria-label="Event photo">
           {(event.portrait || event.image) && (
-            <img
+            <HeroImage
               src={event.portrait || event.image || ''}
               alt={event.title}
               width="288"
               height="374"
+              sizes="(max-width: 899px) calc(100vw - 48px), 288px"
+              loading="lazy"
+              decoding="async"
             />
           )}
           <p>{event.venue}</p>

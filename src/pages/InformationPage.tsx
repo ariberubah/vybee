@@ -1,3 +1,4 @@
+import { HeroImage } from '../components/HeroImage';
 import { Link, useLocation } from 'react-router-dom';
 import { PageShell } from '../components/SiteLayout';
 import content from '../data/site-content.json';
@@ -10,7 +11,13 @@ export function InformationPage() {
         <>
           <section className="native-about-hero page-gutter">
             {content.aboutImage && (
-              <img src={content.aboutImage} width="1440" height="634" alt="" fetchPriority="high" />
+              <HeroImage
+                src={content.aboutImage}
+                width="1440"
+                height="634"
+                alt=""
+                fetchPriority="high"
+              />
             )}
             <div>
               <h1>About us</h1>

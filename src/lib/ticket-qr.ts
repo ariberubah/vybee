@@ -1,7 +1,12 @@
 import QRCode from 'qrcode';
 import type { Booking } from '../state/BookingStore';
 
-export function ticketCodes(booking: Booking) {
+export function ticketCodes(
+  booking: Pick<
+    Booking,
+    'paid' | 'refunded' | 'orderId' | 'eventSlug' | 'section' | 'row' | 'seats'
+  >,
+) {
   if (!booking.paid || booking.refunded) return [];
   return booking.seats.map((seat) => {
     const payload = `vybee:demo:${booking.orderId}:${booking.eventSlug}:${booking.section}:${booking.row}:${seat}`;

@@ -1,16 +1,10 @@
+import { authTitle } from '../lib/auth-routes';
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useBooking } from '../state/BookingStore';
 import { FormField } from '../components/FormField';
 import { useFeedback } from '../components/SiteLayout';
 
-export function authTitle(path: string) {
-  if (path.includes('/verify')) return 'Verification code';
-  if (path === '/reset-password/done') return 'Password reset complete';
-  if (path === '/reset-password') return 'Reset password';
-  if (path.startsWith('/forgot-password')) return 'Forgot password';
-  return path.startsWith('/signup') ? 'Sign up' : 'Log in';
-}
 export function AuthPage() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -224,7 +218,7 @@ export function AuthPage() {
               ))}
             </div>
             {signup && (
-              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+              <div className="auth-name-fields">
                 {field('name', 'Name', 'text', 'given-name')}
                 {field('lastName', 'Last name', 'text', 'family-name')}
               </div>
@@ -289,6 +283,7 @@ export function AuthPage() {
                   <button
                     type="button"
                     className="native-outline-button"
+                    aria-label="Continue with Google"
                     onClick={() => {
                       go('/login');
                       notify(
@@ -296,11 +291,12 @@ export function AuthPage() {
                       );
                     }}
                   >
-                    Continue with Google
+                    {signup ? 'Google' : 'Continue with Google'}
                   </button>
                   <button
                     type="button"
                     className="native-outline-button"
+                    aria-label="Continue with Apple"
                     onClick={() => {
                       go('/login');
                       notify(
@@ -308,7 +304,7 @@ export function AuthPage() {
                       );
                     }}
                   >
-                    Continue with Apple
+                    {signup ? 'Apple' : 'Continue with Apple'}
                   </button>
                 </div>
               </>

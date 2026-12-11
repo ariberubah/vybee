@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { HeroImage } from '../components/HeroImage';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { eventBySlug, sectionsFor, sessionsFor, type CatalogEvent } from '../lib/catalog-event';
 import { findAdjacentSeats, type SeatPosition } from '../lib/adjacent-seats';
@@ -6,7 +7,7 @@ import concertSeats from '../data/concert-seats.json';
 import { money, useBooking } from '../state/BookingStore';
 import { BookingQuantityDialog } from '../components/BookingQuantityDialog';
 import { NotFound, PageShell, useFeedback } from '../components/SiteLayout';
-import { EventActions } from './DiscoveryPages';
+import { EventActions } from '../components/EventActions';
 
 interface Seat extends SeatPosition {
   y: number;
@@ -159,6 +160,33 @@ function StadiumSections({
     </div>
   );
 }
+const SeatButton = memo(function SeatButton({
+  seat,
+  selected,
+  select,
+}: {
+  seat: Seat;
+  selected: boolean;
+  select: (seat: Seat) => void;
+}) {
+  return (
+    <foreignObject x={seat.x - 6} y={seat.y - 8} width="44" height="44">
+      <button
+        type="button"
+        className={`source-seat native-seat${selected ? ' is-selected' : ''}`}
+        disabled={seat.unavailable}
+        aria-label={`Seat ${seat.id}, row ${seat.row}`}
+        aria-pressed={selected}
+        onClick={() => select(seat)}
+      >
+        <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true">
+          <path d="M5 2h18v15H5zM2 8h3v12h18V8h3v14H2z" fill="currentColor" />
+        </svg>
+      </button>
+    </foreignObject>
+  );
+});
+
 function SeatPlan({
   seats,
   selected,
@@ -208,20 +236,12 @@ function SeatPlan({
             {sports ? 'PITCH SIDE' : 'STAGE'}
           </text>
           {seats.map((seat) => (
-            <foreignObject key={seat.id} x={seat.x - 6} y={seat.y - 8} width="44" height="44">
-              <button
-                type="button"
-                className={`source-seat native-seat${selected.includes(seat.id) ? ' is-selected' : ''}`}
-                disabled={seat.unavailable}
-                aria-label={`Seat ${seat.id}, row ${seat.row}`}
-                aria-pressed={selected.includes(seat.id)}
-                onClick={() => select(seat)}
-              >
-                <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true">
-                  <path d="M5 2h18v15H5zM2 8h3v12h18V8h3v14H2z" fill="currentColor" />
-                </svg>
-              </button>
-            </foreignObject>
+            <SeatButton
+              key={seat.id}
+              seat={seat}
+              selected={selected.includes(seat.id)}
+              select={select}
+            />
           ))}
         </svg>
       </div>
@@ -326,6 +346,7 @@ function SelectedSeats({ seats, sports }: { seats: Seat[]; sports: boolean }) {
         <button
           type="button"
           className="primary-action mt-4 w-full"
+          data-prefetch-path="/checkout/locked-price"
           disabled={booking.seats.length !== booking.quantity}
           onClick={() => navigate('/checkout/locked-price')}
         >
@@ -345,7 +366,7 @@ function BookingHero({ event, seatPage }: { event: CatalogEvent; seatPage: boole
   return (
     <section className="native-event-hero native-booking-hero page-gutter">
       {(event.heroImage || event.image) && (
-        <img
+        <HeroImage
           src={event.heroImage || event.image || ''}
           width="1440"
           height="460"
@@ -441,18 +462,21 @@ export function BookingPage() {
     });
     navigate(sports ? `/booking/${slug}/sections?state=ready` : `/booking/${slug}/seats`);
   };
-  const select = (seat: Seat) => {
-    setBooking((previous) => {
-      if (previous.seats.includes(seat.id))
-        return {
-          ...previous,
-          seats: previous.seats.filter((value) => value !== seat.id),
-          touched: true,
-        };
-      if (previous.seats.length >= previous.quantity) return previous;
-      return { ...previous, seats: [...previous.seats, seat.id], row: seat.row, touched: true };
-    });
-  };
+  const select = useCallback(
+    (seat: Seat) => {
+      setBooking((previous) => {
+        if (previous.seats.includes(seat.id))
+          return {
+            ...previous,
+            seats: previous.seats.filter((value) => value !== seat.id),
+            touched: true,
+          };
+        if (previous.seats.length >= previous.quantity) return previous;
+        return { ...previous, seats: [...previous.seats, seat.id], row: seat.row, touched: true };
+      });
+    },
+    [setBooking],
+  );
   const sections = sectionsFor(event).sort((a, b) =>
     sort === 'Lowest amount'
       ? a.price - b.price
